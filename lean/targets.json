@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-230405-4079-QuadraticSignMinimaxLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "eb5aacc8578d85b4837f10143a8451a6909351305302e42e31c6b387d1fd937f",
+      "source": {
+        "revision": "be2d54617e109bdc4856b5831ba3b0f3f3be3f7a",
+        "path": "README.md",
+        "sha256": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13",
+        "authors": [
+          "Paata Ivanisvili"
+        ],
+        "locator": "MathOverflow question 413935, revision one, paragraphs one and two, displayed limit in paragraph one",
+        "prior_credit": "Paata Ivanisvili posed the question. Rob Sneiderman directed the research that produced a strict upper bound and a conditional convergence criterion. The GPT-6.3 Astra model assisted with this work in Codex. The later quadratic minimax research also leaves convergence open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $F_n=\\min_{a_{ij}\\in\\{-1,1\\}}\\max_{x\\in\\{-1,1\\}^n}\\left|\\sum_{1\\le i<j\\le n}a_{ij}x_ix_j\\right|$. Does $F_n/n^{3/2}$ converge to a finite real limit as $n\\to\\infty$?",
+          "title": "Does the normalized minimax value of a quadratic form in signs converge?",
+          "value": "A bound can hold at every size even if the best normalized imbalance oscillates between two values. This question asks whether such oscillation persists at large sizes."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $F_n=\\min_{a_{ij}\\in\\{-1,1\\}}\\max_{x\\in\\{-1,1\\}^n}\\left|\\sum_{1\\le i<j\\le n}a_{ij}x_ix_j\\right|$。当 $n\\to\\infty$ 时，$F_n/n^{3/2}$ 是否收敛到一个有限实数？",
+          "title": "符号二次型的极小极大值经归一化后是否收敛？",
+          "value": "即使最优差值在归一化后始终落在同一对界限之间，它仍可能在两个不同的数值附近来回振荡。原题追问这种振荡会不会一直持续下去。"
+        }
+      }
+    }
+  }
 }
