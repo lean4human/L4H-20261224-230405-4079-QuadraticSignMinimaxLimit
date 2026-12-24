@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\pm 1",
+      "id": "signs",
+      "lean_fragment": "if b then 1 else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1\\leq i <j \\leq n",
+      "id": "pairs",
+      "lean_fragment": "∑ i : Fin n, ∑ j : Fin n, if i < j then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{ij}x_{i}x_{j}",
+      "id": "terms",
+      "lean_fragment": "quadraticSign (a i j) * quadraticSign (x i) * quadraticSign (x j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\sum_{1\\leq i <j \\leq n} a_{ij}x_{i}x_{j} \\right|",
+      "id": "absolute",
+      "lean_fragment": "|∑ i : Fin n, ∑ j : Fin n, if i < j then\n    quadraticSign (a i j) * quadraticSign (x i) * quadraticSign (x j) else 0|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\max_{x_{j}=\\pm 1}",
+      "id": "maximum",
+      "lean_fragment": "Finset.univ.sup' Finset.univ_nonempty fun x : Fin n → Bool =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min_{a_{ij}=\\pm 1}",
+      "id": "minimum",
+      "lean_fragment": "Finset.univ.inf' Finset.univ_nonempty fun a : Fin n → Fin n → Bool =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^{-3/2}",
+      "id": "scale",
+      "lean_fragment": "/ ((n : ℝ) * Real.sqrt n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following limit exist?",
+      "id": "limit",
+      "lean_fragment": "∃ L : ℝ, Filter.Tendsto normalizedSignMinimum Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-be2d54617e109bdc4856b5831ba3b0f3f3be3f7a",
+  "reading": {
+    "en": {
+      "contribution": "Convergence would mean that after rescaling, the best achievable imbalance approaches the same value along every sequence of graph sizes tending to infinity.",
+      "credit": "Paata Ivanisvili posed the question. Rob Sneiderman directed the research that produced a strict upper bound and a conditional convergence criterion. The GPT-6.3 Astra model assisted with this work in Codex. The later quadratic minimax research also leaves convergence open.",
+      "motivation": "Label each edge of a complete graph with a sign. A second player chooses vertex signs and flips every edge whose endpoints have opposite signs. How small can the first player keep the final imbalance?",
+      "statement": "For each integer $n\\ge 1$, let $F_n=\\min_{a_{ij}\\in\\{-1,1\\}}\\max_{x\\in\\{-1,1\\}^n}\\left|\\sum_{1\\le i<j\\le n}a_{ij}x_ix_j\\right|$. Does $F_n/n^{3/2}$ converge to a finite real limit as $n\\to\\infty$?",
+      "title": "Does the normalized minimax value of a quadratic form in signs converge?"
+    },
+    "zh": {
+      "contribution": "如果收敛，无论沿着哪一列趋于无穷的顶点数取图，归一化后的最优差值都会趋于同一个数。",
+      "credit": "Paata Ivanisvili 提出原题。Rob Sneiderman 主持的研究给出了严格上界和有条件的收敛判据。GPT-6.3 Astra 模型在 Codex 中辅助了这项研究。后续关于二次型极小极大值的工作仍将收敛性列为未解。",
+      "motivation": "先给完全图的每条边标一个正负号。第二个人给顶点标上正负号，再把两端异号的边翻转。第一个人能让最终正负边数之差的绝对值有多小？",
+      "statement": "对每个整数 $n\\ge 1$，令 $F_n=\\min_{a_{ij}\\in\\{-1,1\\}}\\max_{x\\in\\{-1,1\\}^n}\\left|\\sum_{1\\le i<j\\le n}a_{ij}x_ix_j\\right|$。当 $n\\to\\infty$ 时，$F_n/n^{3/2}$ 是否收敛到一个有限实数？",
+      "title": "符号二次型的极小极大值经归一化后是否收敛？"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-230405-4079-QuadraticSignMinimaxLimit",
+  "review_scope": {
+    "boundary_cases": "At size one the sum is empty. At size two its absolute value is one. Natural number indexing gives a value at zero that cannot affect convergence at infinity.",
+    "correspondence": {
+      "conclusion": "The entire normalized sequence has a real limit. No candidate value is prescribed.",
+      "correspondence": "For each coefficient choice, maximize the absolute value of the sum over all vertex assignments, then minimize over the coefficients. Division by the size times its square root gives the stated normalization at every positive size.",
+      "definitions": "The Boolean choices encode the two signs. Fin n numbers the vertices from zero. The strict inequality selects exactly one orientation of every pair. Coefficients on and below the diagonal are unused, so every assignment of edge signs is represented and duplicating it cannot change the minimum.",
+      "hypotheses": "Choose one sign $a_{ij}$ freely for each pair $i<j$. With these coefficients fixed, choose all vertex signs $x_j$ freely to maximize the absolute value of the total sum. Minimize this maximum over the coefficient choices.",
+      "reviewer": "site-review-1yohRX5C7K4BRHhSpsLMkseSthAEjyVRtbvXq7sr_Ls",
+      "scope": "The displayed limit is the only mathematical question. The author's remarks about motivation, bounds and proof clarify its scope. The edition contains no separate estimate.",
+      "source_statement": "For each integer $n\\ge 1$, let $F_n=\\min_{a_{ij}\\in\\{-1,1\\}}\\max_{x\\in\\{-1,1\\}^n}\\left|\\sum_{1\\le i<j\\le n}a_{ij}x_ix_j\\right|$. Does $F_n/n^{3/2}$ converge to a finite real limit as $n\\to\\infty$?"
+    },
+    "dependencies": "Mathlib finite function types, finite sums and extrema, real square roots and convergence in the real topology.",
+    "domains": "Positive integer sizes and unrestricted assignments of two signs to unordered pairs and to vertices. The extremal values and the requested limit are real.",
+    "nonvacuity": "Every assignment space contains the all-positive choice. Both finite extrema have inputs even when the edge set is empty.",
+    "preparer": "site-publication-be2d54617e109bdc4856b5831ba3b0f3f3be3f7a",
+    "reviewer": "site-review-1yohRX5C7K4BRHhSpsLMkseSthAEjyVRtbvXq7sr_Ls",
+    "source_sha256": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13",
+    "target_digest": "eb5aacc8578d85b4837f10143a8451a6909351305302e42e31c6b387d1fd937f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paata Ivanisvili"
+    ],
+    "locator": "MathOverflow question 413935, revision one, paragraphs one and two, displayed limit in paragraph one",
+    "path": "README.md",
+    "prior_credit": "Paata Ivanisvili posed the question. Rob Sneiderman directed the research that produced a strict upper bound and a conditional convergence criterion. The GPT-6.3 Astra model assisted with this work in Codex. The later quadratic minimax research also leaves convergence open.",
+    "revision": "be2d54617e109bdc4856b5831ba3b0f3f3be3f7a",
+    "sha256": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13"
+  },
+  "source_digest": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13",
+  "sources": {
+    "README.md": {
+      "sha256": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\ndef quadraticSign (b : Bool) : ℝ := if b then 1 else -1\n\nnoncomputable def quadraticSignScore (n : ℕ)\n    (a : Fin n → Fin n → Bool) (x : Fin n → Bool) : ℝ :=\n  |∑ i : Fin n, ∑ j : Fin n, if i < j then\n    quadraticSign (a i j) * quadraticSign (x i) * quadraticSign (x j) else 0|\n\nnoncomputable def normalizedSignMinimum (n : ℕ) : ℝ :=\n  (Finset.univ.inf' Finset.univ_nonempty fun a : Fin n → Fin n → Bool =>\n    Finset.univ.sup' Finset.univ_nonempty fun x : Fin n → Bool =>\n      quadraticSignScore n a x) / ((n : ℝ) * Real.sqrt n)\n\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℝ, Filter.Tendsto normalizedSignMinimum Filter.atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "eb5aacc8578d85b4837f10143a8451a6909351305302e42e31c6b387d1fd937f"
+  },
+  "target_id": "proposition"
+}

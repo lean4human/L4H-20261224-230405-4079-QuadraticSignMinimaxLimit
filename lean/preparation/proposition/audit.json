@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "signs",
+      "conclusion": "No other real coefficient can occur in the score. The constant true map already gives valid choices of both types.",
+      "definitions": "The two Boolean values are mapped to one and minus one. This gives every allowed edge and spin sign exactly once at each used coordinate.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "pairs",
+      "conclusion": "Every unordered pair of distinct vertices is counted once. Diagonal and lower triangular slots contribute zero for every coefficient assignment.",
+      "definitions": "The conditional inside the double sum includes only the pairs with the first index strictly less than the second index. Shifting finite indices by one matches the source.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "terms",
+      "conclusion": "The product uses the spin at each endpoint and contains no coefficient for an edge outside the strict upper triangle.",
+      "definitions": "Each nonzero summand is the product of the edge label and the two incident spin signs, exactly as in the displayed quadratic form.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "absolute",
+      "conclusion": "This is the absolute value of the quadratic form for each specific coefficient and spin array. It is the quantity subsequently maximized.",
+      "definitions": "The absolute value encloses the entire double sum, so cancellation between different signed terms happens before the sign of the total is removed.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "maximum",
+      "conclusion": "For each admissible coefficient array the inner value is the largest absolute score among all spin arrays on the same vertices.",
+      "definitions": "The inner maximum runs over the full finite set of Boolean spin assignments. The coefficients are fixed by the outer argument of the function.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "minimum",
+      "conclusion": "Unused entries duplicate some scores but leave the minimum unchanged. The minimum is taken only after maximizing over vertex spins.",
+      "definitions": "The outer minimum ranges over every Boolean coefficient array on the index pairs. Every assignment to strict upper triangular positions extends to that full array.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "scale",
+      "conclusion": "The single totalized value at order zero has no effect on convergence of the sequence as the natural order tends to infinity.",
+      "definitions": "For a positive integer n the real denominator is n multiplied by its nonnegative square root. Its reciprocal is the source normalization.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the sum is empty and the score is zero. At order two there is one signed product and every absolute score is one. Lean totalizes division at order zero, a single index that cannot affect convergence at natural infinity.",
+      "clause": "limit",
+      "conclusion": "The target is the existence of that finite real limit. It gives neither a specific candidate value nor a statement only about an upper or lower limit.",
+      "definitions": "Filter atTop expresses convergence along the entire increasing natural order, with the neighborhood filter of a single finite real number as the destination.",
+      "dependencies": "The imports supply the real square root, finite types and folds, finite sums and the topology on the reals. The target elaborates in Lean 4.35.0 as a proposition without assuming the related bound or the split criterion.",
+      "hypotheses": "The edge signs are independent and no diagonal or lower-triangle coefficient affects the score. Every strict upper-triangle assignment extends to the full Boolean array, for example by setting all unused entries to false.",
+      "nonvacuity": "Both finite choice families are inhabited at every order by their constant false functions. The positive-order denominator is strictly positive. The order-three minimax value is three, so the sequence does not become identically zero from the sign encoding.",
+      "quantifiers": "For each natural order, the finite coefficient choice is minimized after the absolute score is maximized over all vertex signs. The only outer witness in the target is a single real number for convergence of the entire sequence.",
+      "scope_and_credit": "The exact source is the first revision of MathOverflow question 413935 by Paata Ivanisvili. The later cited bound and sufficient criterion are background for the same sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94bf2d030bc3468b3b434a546c4eea569d50cc9db08993fa16648f2f0cffda2c",
+  "repository": "lean4human/L4H-20261224-230405-4079-QuadraticSignMinimaxLimit",
+  "reviewer_operation": "site-review-1yohRX5C7K4BRHhSpsLMkseSthAEjyVRtbvXq7sr_Ls",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two paragraphs contain only the question in the display. The checks cover all strict upper-triangle pairs, the order of both extrema, the absolute value, the normalization for every positive order and convergence of the full sequence to a single finite real number.",
+  "source_digest": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13",
+  "target_id": "proposition"
+}
