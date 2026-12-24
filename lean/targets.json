@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "eb5aacc8578d85b4837f10143a8451a6909351305302e42e31c6b387d1fd937f",
-      "source": {
-        "revision": "be2d54617e109bdc4856b5831ba3b0f3f3be3f7a",
-        "path": "README.md",
-        "sha256": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13",
-        "authors": [
-          "Paata Ivanisvili"
-        ],
-        "locator": "MathOverflow question 413935, revision one, paragraphs one and two, displayed limit in paragraph one",
-        "prior_credit": "Paata Ivanisvili posed the question. Rob Sneiderman directed the research that produced a strict upper bound and a conditional convergence criterion. The GPT-6.3 Astra model assisted with this work in Codex. The later quadratic minimax research also leaves convergence open."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 1$, let $F_n=\\min_{a_{ij}\\in\\{-1,1\\}}\\max_{x\\in\\{-1,1\\}^n}\\left|\\sum_{1\\le i<j\\le n}a_{ij}x_ix_j\\right|$. Does $F_n/n^{3/2}$ converge to a finite real limit as $n\\to\\infty$?",
@@ -35,7 +23,43 @@
           "title": "符号二次型的极小极大值经归一化后是否收敛？",
           "value": "即使最优差值在归一化后始终落在同一对界限之间，它仍可能在两个不同的数值附近来回振荡。原题追问这种振荡会不会一直持续下去。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At size one the sum is empty. At size two its absolute value is one. Natural number indexing gives a value at zero that cannot affect convergence at infinity.",
+        "correspondence": {
+          "conclusion": "The entire normalized sequence has a real limit. No candidate value is prescribed.",
+          "correspondence": "For each coefficient choice, maximize the absolute value of the sum over all vertex assignments, then minimize over the coefficients. Division by the size times its square root gives the stated normalization at every positive size.",
+          "definitions": "The Boolean choices encode the two signs. Fin n numbers the vertices from zero. The strict inequality selects exactly one orientation of every pair. Coefficients on and below the diagonal are unused, so every assignment of edge signs is represented and duplicating it cannot change the minimum.",
+          "hypotheses": "Choose one sign $a_{ij}$ freely for each pair $i<j$. With these coefficients fixed, choose all vertex signs $x_j$ freely to maximize the absolute value of the total sum. Minimize this maximum over the coefficient choices.",
+          "reviewer": "site-review-1yohRX5C7K4BRHhSpsLMkseSthAEjyVRtbvXq7sr_Ls",
+          "scope": "The displayed limit is the only mathematical question. The author's remarks about motivation, bounds and proof clarify its scope. The edition contains no separate estimate.",
+          "source_statement": "For each integer $n\\ge 1$, let $F_n=\\min_{a_{ij}\\in\\{-1,1\\}}\\max_{x\\in\\{-1,1\\}^n}\\left|\\sum_{1\\le i<j\\le n}a_{ij}x_ix_j\\right|$. Does $F_n/n^{3/2}$ converge to a finite real limit as $n\\to\\infty$?"
+        },
+        "dependencies": "Mathlib finite function types, finite sums and extrema, real square roots and convergence in the real topology.",
+        "domains": "Positive integer sizes and unrestricted assignments of two signs to unordered pairs and to vertices. The extremal values and the requested limit are real.",
+        "evidence": {
+          "audit_sha256": "eae29bec137126729eddab0c2e0091777a7931bed3e386fc00f584e4b443c18b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94bf2d030bc3468b3b434a546c4eea569d50cc9db08993fa16648f2f0cffda2c"
+        },
+        "nonvacuity": "Every assignment space contains the all-positive choice. Both finite extrema have inputs even when the edge set is empty.",
+        "preparer": "site-publication-be2d54617e109bdc4856b5831ba3b0f3f3be3f7a",
+        "reviewer": "site-review-1yohRX5C7K4BRHhSpsLMkseSthAEjyVRtbvXq7sr_Ls",
+        "source_sha256": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13",
+        "target_digest": "eb5aacc8578d85b4837f10143a8451a6909351305302e42e31c6b387d1fd937f"
+      },
+      "source": {
+        "authors": [
+          "Paata Ivanisvili"
+        ],
+        "locator": "MathOverflow question 413935, revision one, paragraphs one and two, displayed limit in paragraph one",
+        "path": "README.md",
+        "prior_credit": "Paata Ivanisvili posed the question. Rob Sneiderman directed the research that produced a strict upper bound and a conditional convergence criterion. The GPT-6.3 Astra model assisted with this work in Codex. The later quadratic minimax research also leaves convergence open.",
+        "revision": "be2d54617e109bdc4856b5831ba3b0f3f3be3f7a",
+        "sha256": "7bdb5dc52b43a4b071de47785a3661fb5f8370d21a92d4e214a6bfb2d8941e13"
+      },
+      "state": "ready",
+      "target_digest": "eb5aacc8578d85b4837f10143a8451a6909351305302e42e31c6b387d1fd937f"
     }
   }
 }
